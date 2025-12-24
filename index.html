@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Important Question</title>
+  <style>
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background-color: #ffe6ea;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background-color: #ff5c8a;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+    }
+
+    #result {
+      display: none;
+    }
+
+    img {
+      width: 200px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="question">
+    <h1>HI 💕 WILL YOU BE MY GF?</h1>
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div id="result">
+    <h1>HORAYYYY 💖😻</h1>
+    <h2>THANK YOU FOR PARTICIPATING</h2>
+    <img src="approved.jpg" alt="Happy Cat">
+
+  </div>
+
+  <script>
+    let yesBtn = document.getElementById("yes");
+    let noBtn = document.getElementById("no");
+    let size = 1;
+
+    noBtn.addEventListener("click", () => {
+      size += 0.4;
+      yesBtn.style.transform = `scale(${size})`;
+
+      // move NO button randomly
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * 80 + "vw";
+      noBtn.style.top = Math.random() * 80 + "vh";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.getElementById("question").style.display = "none";
+      document.getElementById("result").style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
+
